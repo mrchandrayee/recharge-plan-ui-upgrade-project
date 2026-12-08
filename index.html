@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recharge Plan UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero-title"><h1>RECHARGE PLAN UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+<h2 class="comparison-heading">BASIC RECHARGE PLAN UI</h2>
+<section class="basic-box recharge-box" aria-label="Basic mobile recharge">
+  <div class="basic-head"><span class="phone-mark">▯</span><div><strong>Mobile Recharge</strong><small>Stay connected, always.</small></div></div>
+  <div class="basic-type-tabs"><button class="active" data-scope="basic" data-type="prepaid">Prepaid</button><button data-scope="basic" data-type="postpaid">Postpaid</button></div>
+  <div class="basic-tools">
+    <div class="basic-categories">
+      <button class="active" data-scope="basic" data-category="All">All</button>
+      <button data-scope="basic" data-category="Data">Data</button>
+      <button data-scope="basic" data-category="Voice">Voice</button>
+      <button data-scope="basic" data-category="Validity">Validity</button>
+      <button data-scope="basic" data-category="Combo">Combo</button>
+    </div>
+    <input class="phone-input" data-scope="basic" placeholder="Enter mobile number" inputmode="numeric" maxlength="10" aria-label="Basic mobile number">
+  </div>
+  <div class="basic-plans" id="basicPlans"></div>
+</section>
+
+<h2 class="comparison-heading premium-heading">PREMIUM RECHARGE PLAN UI</h2>
+<section class="premium-box recharge-box" aria-label="Premium mobile recharge">
+  <div class="premium-hero">
+    <div><span class="eyebrow">MOBILE RECHARGE</span><h2>Recharge Your Number</h2><p>Stay connected with your loved ones. Choose from our best recharge plans and enjoy seamless service.</p></div>
+    <div class="hero-art" aria-hidden="true"><span class="signal">⌁</span><span class="phone-art">▯</span><span class="chat-art">●</span></div>
+  </div>
+  <div class="premium-content">
+    <div class="premium-type-tabs">
+      <button class="active" data-scope="premium" data-type="prepaid">▯ &nbsp;Prepaid</button>
+      <button data-scope="premium" data-type="postpaid">▯ &nbsp;Postpaid</button>
+    </div>
+    <div class="premium-tools">
+      <div class="premium-categories">
+        <button class="active" data-scope="premium" data-category="All">▦ &nbsp;All</button>
+        <button data-scope="premium" data-category="Data">◉ &nbsp;Data</button>
+        <button data-scope="premium" data-category="Voice">☎ &nbsp;Voice</button>
+        <button data-scope="premium" data-category="Validity">▣ &nbsp;Validity</button>
+        <button data-scope="premium" data-category="Combo">✥ &nbsp;Combo</button>
+      </div>
+      <label class="premium-phone"><span>▯</span><input class="phone-input" data-scope="premium" placeholder="Enter mobile number" inputmode="numeric" maxlength="10" aria-label="Premium mobile number"><span>▤</span></label>
+    </div>
+    <div class="premium-plans" id="premiumPlans"></div>
+    <div class="benefits">
+      <div><span>ϟ</span><p><b>Instant Recharge</b><small>In seconds</small></p></div>
+      <div><span>⬟</span><p><b>Secure &amp; Reliable</b><small>Transactions</small></p></div>
+      <div><span>◉</span><p><b>24x7</b><small>Customer Support</small></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="code-grid" aria-label="Readable code extracted from video">
+  <div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;section class="recharge-box premium-box"&gt;
+  &lt;div class="premium-hero"&gt;&lt;/div&gt;
+  &lt;div class="premium-type-tabs"&gt;
+    &lt;span class="premium-type-indicator"&gt;&lt;/span&gt;
+    &lt;button class="premium-type active"
+      data-type="prepaid"&gt;Prepaid
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-filters"&gt;&lt;/div&gt;
+  &lt;div class="premium-plans"&gt;
+    &lt;article class="premium-plan plan-blue"
+      data-category="data combo"&gt;&lt;/article&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-benefits"&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+  <div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-type-tabs</em> {
+  background: #f0f5fa;
+  border-radius: 999px;
+  margin-bottom: 26px;
+  overflow: hidden;
+}
+
+<em>.premium-type-indicator</em> {
+  width: calc(50% - 7.5px);
+  height: calc(100% - 10px);
+  border-radius: 999px;
+  background: #1479f5;
+  box-shadow: 0 5px 14px rgba(20,121,245,.25);
+}
+
+<em>.premium-plan</em> {
+  border: 1px solid #dce6f0;
+  background: #fff;
+}
+
+<em>.plan-purple</em> {
+  border-color: #d4c8ff;
+  background: linear-gradient(145deg,#fff,#fbf9ff);
+}</code></pre></div>
+  <div class="code-window js-code"><div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div><pre><code>// Filter plans by recharge type and category
+function filterPlans(type, category) {
+  return plans.filter(plan =&gt;
+    plan.type === type &&
+    (category === "All" || plan.categories.includes(category))
+  );
+}
+
+// Validate the mobile number before recharge
+function isValidMobile(number) {
+  return /^[6-9]\d{9}$/.test(number);
+}
+
+// Select a plan and continue to demo checkout
+function selectPlan(plan, mobile) {
+  if (!isValidMobile(mobile)) {
+    showMessage("Enter a valid 10-digit mobile number");
+    return;
+  }
+  showMessage(`Selected ₹${plan.price} plan`);
+}</code></pre></div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
